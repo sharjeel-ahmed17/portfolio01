@@ -60,7 +60,7 @@ export function CustomCursor({ disabled = false }: CursorProps) {
     };
 
     // Hide cursor when scrolling
-    let scrollTimeout: NodeJS.Timeout;
+    let scrollTimeout: ReturnType<typeof setTimeout>;
     const handleScroll = () => {
       setIsVisible(false);
       clearTimeout(scrollTimeout);

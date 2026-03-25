@@ -45,7 +45,7 @@ export function GoToTop() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 relative"
+          className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50"
         >
           {/* SVG Circle Progress */}
           <svg

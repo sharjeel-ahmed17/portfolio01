@@ -108,35 +108,58 @@ export const themeColors: Record<ThemeColorType, ThemeColorConfig> = {
 interface ThemeContextType {
   currentTheme: ThemeColorType;
   setTheme: (theme: ThemeColorType) => void;
+  isDark: boolean;
+  toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
+  // Color theme state
   const [currentTheme, setCurrentTheme] = useState<ThemeColorType>(() => {
-    const saved = localStorage.getItem("portfolio-theme");
+    const saved = localStorage.getItem("portfolio-theme-color");
     if (saved && Object.keys(themeColors).includes(saved)) {
       return saved as ThemeColorType;
     }
     return "blue";
   });
 
-  useEffect(() => {
-    localStorage.setItem("portfolio-theme", currentTheme);
-    updateThemeVariables(currentTheme);
-  }, [currentTheme]);
+  // Dark/Light mode state - default to dark
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("portfolio-theme-mode");
+    if (saved !== null) {
+      return saved === "dark";
+    }
+    return true; // Default to dark mode
+  });
 
-  const updateThemeVariables = (theme: ThemeColorType) => {
-    const colors = themeColors[theme];
+  // Apply dark/light mode class
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    localStorage.setItem("portfolio-theme-mode", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  // Apply color theme variables
+  useEffect(() => {
+    const colors = themeColors[currentTheme];
     const root = document.documentElement;
     
     root.style.setProperty("--primary", colors.primary);
     root.style.setProperty("--primary-foreground", colors.primaryForeground);
     root.style.setProperty("--ring", colors.ring);
-  };
+    
+    localStorage.setItem("portfolio-theme-color", currentTheme);
+  }, [currentTheme]);
+
+  const toggleTheme = () => setIsDark(!isDark);
 
   return (
-    <ThemeContext.Provider value={{ currentTheme, setTheme: setCurrentTheme }}>
+    <ThemeContext.Provider value={{ currentTheme, setTheme: setCurrentTheme, isDark, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

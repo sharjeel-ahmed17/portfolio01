@@ -2,16 +2,17 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { User, Award, Coffee, Heart } from "lucide-react";
+import { AnimatedCounter } from "@/components/AnimatedCounter";
 
 export function AboutSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const stats = [
-    { icon: User, value: "5+", label: "Years Experience" },
-    { icon: Award, value: "50+", label: "Projects Completed" },
-    { icon: Coffee, value: "1000+", label: "Cups of Coffee" },
-    { icon: Heart, value: "100%", label: "Client Satisfaction" },
+    { icon: User, value: 5, suffix: "+", label: "Years Experience" },
+    { icon: Award, value: 50, suffix: "+", label: "Projects Completed" },
+    { icon: Coffee, value: 1000, suffix: "+", label: "Cups of Coffee" },
+    { icon: Heart, value: 100, suffix: "%", label: "Client Satisfaction" },
   ];
 
   return (
@@ -109,18 +110,18 @@ export function AboutSection() {
             >
               <div>
                 <h3 className="text-2xl font-bold mb-4">
-                  Hello! I'm John, a passionate developer
+                  Hello! I'm Sharjeel Ahmed, a passionate developer
                 </h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  With over 5 years of experience in web development, I specialize in creating 
-                  modern, responsive, and user-friendly websites and applications. My journey 
-                  in tech started with a curiosity about how websites work, and it has evolved 
+                  With over 5 years of experience in web development, I specialize in creating
+                  modern, responsive, and user-friendly websites and applications. My journey
+                  in tech started with a curiosity about how websites work, and it has evolved
                   into a fulfilling career where I get to solve complex problems every day.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  I believe in writing clean, maintainable code and staying up-to-date with 
-                  the latest industry trends and technologies. When I'm not coding, you can 
-                  find me exploring new technologies, contributing to open-source projects, 
+                  I believe in writing clean, maintainable code and staying up-to-date with
+                  the latest industry trends and technologies. When I'm not coding, you can
+                  find me exploring new technologies, contributing to open-source projects,
                   or sharing knowledge with the developer community.
                 </p>
               </div>
@@ -134,10 +135,16 @@ export function AboutSection() {
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: 0.5 + index * 0.1 }}
                     whileHover={{ scale: 1.05, y: -5 }}
-                    className="glass p-4 rounded-xl text-center"
+                    className="bg-card/50 backdrop-blur-sm border border-border/50 p-6 rounded-2xl text-center"
                   >
-                    <stat.icon className="w-6 h-6 mx-auto mb-2 text-primary" />
-                    <div className="text-2xl font-bold text-gradient">{stat.value}</div>
+                    <div className="mb-3 flex justify-center">
+                      <stat.icon className="w-8 h-8 text-red-500" strokeWidth={1.5} />
+                    </div>
+                    <div className="text-3xl font-bold mb-1">
+                      <span className="bg-gradient-to-r from-purple-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                        <AnimatedCounter end={stat.value} suffix={stat.suffix} duration={2} />
+                      </span>
+                    </div>
                     <div className="text-sm text-muted-foreground">{stat.label}</div>
                   </motion.div>
                 ))}

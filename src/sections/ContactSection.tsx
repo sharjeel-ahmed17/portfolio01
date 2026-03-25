@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import confetti from "canvas-confetti";
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Phone, Send, Github, Linkedin, Twitter, MessageCircle } from "lucide-react";
 
@@ -24,6 +25,43 @@ export function ContactSection() {
     setIsSubmitting(false);
     setSubmitted(true);
     setFormData({ name: "", email: "", subject: "", message: "" });
+    
+    // Trigger confetti animation
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#3b82f6', '#8b5cf6', '#ec4899', '#22c55e', '#f97316'],
+      gravity: 1.2,
+      drift: 0,
+      ticks: 200,
+    });
+
+    // Additional confetti burst from sides
+    setTimeout(() => {
+      const end = Date.now() + 500;
+      const frame = () => {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0, y: 0.6 },
+          colors: ['#3b82f6', '#8b5cf6', '#ec4899'],
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1, y: 0.6 },
+          colors: ['#3b82f6', '#8b5cf6', '#ec4899'],
+        });
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      };
+      frame();
+    }, 200);
+
     setTimeout(() => setSubmitted(false), 3000);
   };
 
@@ -31,35 +69,35 @@ export function ContactSection() {
     {
       icon: Mail,
       label: "Email",
-      value: "john@example.com",
-      href: "mailto:john@example.com",
+      value: "sharjeelalibari3@gmail.com",
+      href: "mailto:sharjeelalibari3@gmail.com",
       color: "from-blue-500 to-cyan-500",
     },
     {
       icon: Phone,
       label: "Phone",
-      value: "+1 (555) 123-4567",
-      href: "tel:+15551234567",
+      value: "03411263007",
+      href: "tel:03411263007",
       color: "from-green-500 to-emerald-500",
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "San Francisco, CA",
+      value: "Karachi",
       href: "#",
       color: "from-purple-500 to-pink-500",
     },
     {
       icon: MessageCircle,
       label: "Discord",
-      value: "johndev#1234",
+      value: "Available on request",
       href: "#",
       color: "from-indigo-500 to-blue-500",
     },
   ];
 
   const socialLinks = [
-    { icon: Github, label: "GitHub", href: "https://github.com" },
+    { icon: Github, label: "GitHub", href: "https://www.github.com/sharjeel-ahmed17" },
     { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
     { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
   ];
@@ -199,7 +237,7 @@ export function ContactSection() {
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                      placeholder="john@example.com"
+                      placeholder="sharjeelalibari3@gmail.com"
                     />
                   </motion.div>
                 </div>

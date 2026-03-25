@@ -98,7 +98,7 @@ export function HeroSection() {
           >
             <span className="block">Hi, I'm</span>
             <span className="text-gradient block mt-2">
-              John Developer
+              Sharjeel Ahmed
             </span>
           </motion.h1>
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Github, Linkedin, Mail, Home, User, Code, FolderKanban, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,9 +68,10 @@ export function Navbar() {
 
           {/* Social Links & CTA */}
           <div className="hidden md:flex items-center space-x-4">
+            <ThemeToggle />
             <ThemeSwitcher />
             {[
-              { icon: Github, href: "https://github.com" },
+              { icon: Github, href: "https://www.github.com/sharjeel-ahmed17" },
               { icon: Linkedin, href: "https://linkedin.com" },
               { icon: Mail, href: "#contact" },
             ].map((social, index) => (
@@ -136,9 +138,10 @@ export function Navbar() {
                 </motion.a>
               ))}
               <div className="flex items-center space-x-4 pt-4 border-t">
+                <ThemeToggle />
                 <ThemeSwitcher />
                 {[
-                  { icon: Github, href: "https://github.com" },
+                  { icon: Github, href: "https://www.github.com/sharjeel-ahmed17" },
                   { icon: Linkedin, href: "https://linkedin.com" },
                   { icon: Mail, href: "#contact" },
                 ].map((social, index) => (

@@ -74,7 +74,7 @@ export function Footer() {
           {/* Copyright */}
           <div className="text-center text-muted-foreground text-sm">
             <p className="flex items-center gap-2">
-              © {currentYear} John Developer. Made with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> using React & Tailwind CSS
+              © {currentYear} Sharjeel Ahmed. Made with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> using React & Tailwind CSS
             </p>
           </div>
         </motion.div>

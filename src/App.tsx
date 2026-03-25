@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ParticlesBackground } from "@/components/ParticlesBackground";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { GoToTop } from "@/components/GoToTop";
 import { CustomCursor } from "@/components/CustomCursor";
 import { HeroSection } from "@/sections/HeroSection";
@@ -27,6 +28,9 @@ function App() {
     <div className="min-h-screen bg-background relative overflow-x-hidden cursor-none">
       {/* Custom Cursor */}
       <CustomCursor />
+
+      {/* Scroll Progress Bar */}
+      <ScrollProgressBar />
 
       {/* Loading Screen */}
       <LoadingScreen isLoading={isLoading} />

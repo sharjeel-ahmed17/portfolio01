@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Code, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TypewriterText } from "@/components/TypewriterText";
 
 export function HeroSection() {
   const containerVariants = {
@@ -101,16 +102,20 @@ export function HeroSection() {
             </span>
           </motion.h1>
 
-          {/* Subtitle */}
-          <motion.p
+          {/* Subtitle with typewriter effect */}
+          <motion.div
             variants={itemVariants}
-            className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto"
+            className="h-24 mb-8"
           >
-            A passionate{" "}
-            <span className="text-primary font-semibold">Full Stack Developer</span>{" "}
-            crafting beautiful, responsive, and user-friendly websites 
-            with modern technologies
-          </motion.p>
+            <TypewriterText
+              sentences={[
+                "A passionate Full Stack Developer crafting beautiful, responsive websites.",
+                "Specializing in React, TypeScript, and modern web technologies.",
+                "Turning creative ideas into elegant digital solutions.",
+              ]}
+              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
+            />
+          </motion.div>
 
           {/* Typing effect badges */}
           <motion.div
